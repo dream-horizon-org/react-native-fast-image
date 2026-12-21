@@ -4,6 +4,7 @@ import { Source } from './index'
 
 export interface Spec extends TurboModule {
     preload: (sources: Source[]) => void
+    setMemoryCacheLimitIOS: (bytes: number) => Promise<void>
     clearMemoryCache: () => Promise<void>
     clearDiskCache: () => Promise<void>
 }
