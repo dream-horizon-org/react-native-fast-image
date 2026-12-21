@@ -22,6 +22,7 @@
 @property(nonatomic, strong) FFFastImageSource *source;
 @property(nonatomic, strong) UIImage *defaultSource;
 @property(nonatomic, strong) UIColor *imageColor;
+@property(nonatomic, assign) NSInteger thumbnailPixelSize;
 @property(nonatomic, assign) CGFloat blurRadius;
 @property(nonatomic, strong) NSString *transition;
 
