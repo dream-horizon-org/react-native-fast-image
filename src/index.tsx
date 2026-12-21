@@ -107,6 +107,7 @@ export interface ImageStyle extends FlexStyle, TransformsStyle, ShadowStyleIOS {
 export interface FastImageProps extends AccessibilityProps, ViewProps {
     source?: Source | ImageRequireSource
     defaultSource?: ImageRequireSource
+    clearBufferWhenStopped?: boolean
     resizeMode?: ResizeMode
     fallback?: boolean
     transition?: Transition
@@ -198,6 +199,7 @@ function FastImageBase({
     style,
     fallback,
     children,
+    clearBufferWhenStopped,
     transition: transitionProp,
     resizeMode: resizeModeProp = 'cover',
     forwardedRef,
@@ -266,6 +268,9 @@ function FastImageBase({
                 onFastImageError={onError}
                 onFastImageLoadEnd={onLoadEnd}
                 resizeMode={resizeModeProp}
+                clearBufferWhenStopped={
+                    Platform.OS === 'ios' ? clearBufferWhenStopped : undefined
+                }
                 transition={transitionProp}
                 blurRadius={blurRadius}
             />

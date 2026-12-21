@@ -46,6 +46,7 @@ interface NativeProps extends ViewProps {
         'cover'
     >
     tintColor?: ColorValue
+    clearBufferWhenStopped?: WithDefault<boolean, false>
     blurRadius?: Int32
     transition?: Transition
 }
