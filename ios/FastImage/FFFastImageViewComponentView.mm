@@ -102,6 +102,7 @@ using namespace facebook::react;
 
     fastImageView.imageColor = RCTUIColorFromSharedColor(newViewProps.tintColor);
 
+    fastImageView.thumbnailPixelSize = newViewProps.thumbnailPixelSize;
     fastImageView.blurRadius = newViewProps.blurRadius;
 
     NSString *transition = @"none";

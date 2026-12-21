@@ -190,6 +190,13 @@ static NSString * const kFFFastImageDefaultErrorMessage = @"Load failed";
     }
 }
 
+- (void)setThumbnailPixelSize:(NSInteger)thumbnailPixelSize {
+    if (_thumbnailPixelSize != thumbnailPixelSize) {
+        _thumbnailPixelSize = thumbnailPixelSize;
+        _needsReload = YES;
+    }
+}
+
 - (void)setBlurRadius:(CGFloat)blurRadius {
     if (_blurRadius != blurRadius) {
         _blurRadius = blurRadius;
@@ -274,6 +281,13 @@ static NSString * const kFFFastImageDefaultErrorMessage = @"Load failed";
             return [mutableRequest copy];
         }];
         SDWebImageContext* context = @{SDWebImageContextDownloadRequestModifier: requestModifier};
+
+        if (_thumbnailPixelSize > 0) {
+            NSMutableDictionary *thumbnailContext = [context mutableCopy];
+            CGSize size = CGSizeMake(_thumbnailPixelSize, _thumbnailPixelSize);
+            thumbnailContext[SDWebImageContextImageThumbnailPixelSize] = [NSValue valueWithCGSize:size];
+            context = thumbnailContext;
+        }
 
         // Set priority.
         SDWebImageOptions options = SDWebImageRetryFailed | SDWebImageHandleCookies;

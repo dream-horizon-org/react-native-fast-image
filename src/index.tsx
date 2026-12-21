@@ -107,6 +107,7 @@ export interface ImageStyle extends FlexStyle, TransformsStyle, ShadowStyleIOS {
 export interface FastImageProps extends AccessibilityProps, ViewProps {
     source?: Source | ImageRequireSource
     defaultSource?: ImageRequireSource
+    thumbnailPixelSize?: number
     resizeMode?: ResizeMode
     fallback?: boolean
     transition?: Transition
@@ -198,6 +199,7 @@ function FastImageBase({
     style,
     fallback,
     children,
+    thumbnailPixelSize,
     transition: transitionProp,
     resizeMode: resizeModeProp = 'cover',
     forwardedRef,
@@ -228,6 +230,13 @@ function FastImageBase({
         )
     }
 
+    const pixelSize =
+        thumbnailPixelSize !== undefined &&
+        Number.isInteger(thumbnailPixelSize) &&
+        thumbnailPixelSize > 0 &&
+        thumbnailPixelSize <= 2147483647
+            ? thumbnailPixelSize
+            : undefined
     // @ts-ignore non-typed property
     const FABRIC_ENABLED = !!global?.nativeFabricUIManager
 
@@ -266,6 +275,9 @@ function FastImageBase({
                 onFastImageError={onError}
                 onFastImageLoadEnd={onLoadEnd}
                 resizeMode={resizeModeProp}
+                thumbnailPixelSize={
+                    Platform.OS === 'ios' ? pixelSize : undefined
+                }
                 transition={transitionProp}
                 blurRadius={blurRadius}
             />

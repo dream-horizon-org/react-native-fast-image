@@ -106,6 +106,11 @@ class FastImageViewManager extends SimpleViewManager<FastImageViewWithUrl> imple
     }
 
     @Override
+    public void setThumbnailPixelSize(FastImageViewWithUrl view, int value) {
+        // Required by the shared Fabric interface. Only iOS uses this prop.
+    }
+
+    @Override
     @ReactProp(name = "transition")
     public void setTransition(FastImageViewWithUrl view, @Nullable String transition) {
         view.setTransition(transition);
