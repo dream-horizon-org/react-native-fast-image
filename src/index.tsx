@@ -289,7 +289,10 @@ export interface FastImageStaticProperties {
     priority: typeof priority
     cacheControl: typeof cacheControl
     transition: typeof transition
-    preload: (sources: Source[]) => void
+    preload: (
+        sources: Source[],
+        options?: { cacheStrategy?: 'default' | 'disk' },
+    ) => void
     clearMemoryCache: () => Promise<void>
     clearDiskCache: () => Promise<void>
 }
@@ -305,7 +308,14 @@ FastImage.priority = priority
 
 FastImage.transition = transition
 
-FastImage.preload = (sources: Source[]) => FastImageViewModule.preload(sources)
+FastImage.preload = (sources, options) => {
+    if (Platform.OS === 'android' && options?.cacheStrategy === 'disk') {
+        return FastImageViewModule.preload(
+            sources.map((source) => ({ ...source, diskOnly: true })),
+        )
+    }
+    return FastImageViewModule.preload(sources)
+}
 
 FastImage.clearMemoryCache = () => FastImageViewModule.clearMemoryCache()
 

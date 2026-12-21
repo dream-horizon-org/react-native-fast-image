@@ -172,6 +172,7 @@ If using [ProGuard](https://www.guardsquare.com/proguard), add these rules to `a
 | Method                           | Description                                                                                              |
 |----------------------------------|----------------------------------------------------------------------------------------------------------|
 | `FastImage.preload(sources: object[])`   | Preloads images for faster display when they are rendered. <br> Example: `FastImage.preload([{ uri: "https://unsplash.it/400/400?image=1" }])`. |
+| `FastImage.preload(sources, { cacheStrategy: 'disk' })` | On Android, download immutable HTTP(S) images to Glide's data cache without predecoding bitmaps. The first display still needs to decode the image. Local sources, web and cacheOnly policies, iOS and calls without options keep their usual behavior. |
 | `FastImage.clearMemoryCache(): Promise<void>`   | Clears all images from the memory cache.                                                                 |
 | `FastImage.clearDiskCache(): Promise<void>`     | Clears all images from the disk cache.                                                                   |
 
