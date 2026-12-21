@@ -290,6 +290,7 @@ export interface FastImageStaticProperties {
     cacheControl: typeof cacheControl
     transition: typeof transition
     preload: (sources: Source[]) => void
+    setMemoryCacheLimitIOS: (bytes: number) => Promise<void>
     clearMemoryCache: () => Promise<void>
     clearDiskCache: () => Promise<void>
 }
@@ -306,6 +307,16 @@ FastImage.priority = priority
 FastImage.transition = transition
 
 FastImage.preload = (sources: Source[]) => FastImageViewModule.preload(sources)
+
+FastImage.setMemoryCacheLimitIOS = async (bytes: number) => {
+    if (Platform.OS !== 'ios') {
+        throw new Error('setMemoryCacheLimitIOS requires iOS')
+    }
+    if (!Number.isSafeInteger(bytes) || bytes < 0) {
+        throw new RangeError('Expected a non-negative integer byte count')
+    }
+    return FastImageViewModule.setMemoryCacheLimitIOS(bytes)
+}
 
 FastImage.clearMemoryCache = () => FastImageViewModule.clearMemoryCache()
 

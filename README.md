@@ -172,6 +172,7 @@ If using [ProGuard](https://www.guardsquare.com/proguard), add these rules to `a
 | Method                           | Description                                                                                              |
 |----------------------------------|----------------------------------------------------------------------------------------------------------|
 | `FastImage.preload(sources: object[])`   | Preloads images for faster display when they are rendered. <br> Example: `FastImage.preload([{ uri: "https://unsplash.it/400/400?image=1" }])`. |
+| `FastImage.setMemoryCacheLimitIOS(bytes: number): Promise<void>` | iOS only. Set the shared SDWebImage memory cache cost limit in bytes, for example `await FastImage.setMemoryCacheLimitIOS(64 * 1024 * 1024)`. Pass 0 for no explicit limit. Other SDWebImage users share this setting. Eviction is advisory. Disk storage, live views and animation buffers remain separate. Rejects on other platforms and for negative, fractional or unsafe values. |
 | `FastImage.clearMemoryCache(): Promise<void>`   | Clears all images from the memory cache.                                                                 |
 | `FastImage.clearDiskCache(): Promise<void>`     | Clears all images from the disk cache.                                                                   |
 

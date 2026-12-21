@@ -35,6 +35,11 @@ class FastImageViewModule extends NativeFastImageViewModuleSpec {
     }
 
     @Override
+    public void setMemoryCacheLimitIOS(double bytes, Promise promise) {
+        promise.reject("E_UNSUPPORTED_PLATFORM", "setMemoryCacheLimitIOS requires iOS");
+    }
+
+    @Override
     public void clearMemoryCache(final Promise promise) {
         impl.clearMemoryCache(promise);
     }

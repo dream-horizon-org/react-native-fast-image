@@ -1,3 +1,4 @@
+#import <math.h>
 #import "FFFastImageViewModule.h"
 #import "FFFastImageSource.h"
 
@@ -21,6 +22,18 @@ RCT_EXPORT_METHOD(preload:(nonnull NSArray<FFFastImageSource *> *)sources)
     }];
 
     [[SDWebImagePrefetcher sharedImagePrefetcher] prefetchURLs:urls];
+}
+
+RCT_EXPORT_METHOD(setMemoryCacheLimitIOS:(double)bytes
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject)
+{
+    if (!isfinite(bytes) || bytes < 0 || bytes > 9007199254740991.0 || floor(bytes) != bytes) {
+        reject(@"E_INVALID_LIMIT", @"Expected a non-negative integer byte count", nil);
+        return;
+    }
+    SDImageCache.sharedImageCache.config.maxMemoryCost = (NSUInteger)bytes;
+    resolve(nil);
 }
 
 RCT_EXPORT_METHOD(clearMemoryCache:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject)
