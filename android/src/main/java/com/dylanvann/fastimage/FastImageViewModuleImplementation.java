@@ -38,6 +38,20 @@ class FastImageViewModuleImplementation {
                             System.out.println("Source is null or URI is empty");
                             continue;
                           }
+                    if (source.hasKey("diskOnly") && source.getBoolean("diskOnly")
+                            && imageSource != null && imageSource.getUri() != null
+                            && FastImageViewConverter.getCacheControl(source) == FastImageCacheControl.IMMUTABLE) {
+                        String scheme = imageSource.getUri().getScheme();
+                        if ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
+                            Glide.with(activity.getApplicationContext())
+                                    .downloadOnly()
+                                    .load(imageSource.getGlideUrl())
+                                    .apply(FastImageViewConverter.getOptions(activity, imageSource, source, null))
+                                    .skipMemoryCache(true)
+                                    .preload();
+                            continue;
+                        }
+                    }
                     Glide
                             .with(activity.getApplicationContext())
                             // This will make this work for remote and local images. e.g.
